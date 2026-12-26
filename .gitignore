@@ -1,0 +1,24 @@
+# Local data and secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.age
+*.tar
+*.tar.gz
+*.zip
+*.xlsx
+*.csv
+credentials/
+secrets/
+backups/
+n8n-data/
+data/
+private/
+logs/
+execution-data/
