@@ -1,0 +1,24 @@
+# Example ONLY. Do not use until reviewed for the target server.
+name: radar-example
+services:
+  n8n:
+    image: ${RADAR_N8N_IMAGE:?Set a verified immutable official n8n image digest}
+    container_name: radar-example-n8n
+    restart: "no"
+    ports:
+      - "127.0.0.1:${RADAR_PORT:-5679}:5678"
+    environment:
+      TZ: UTC
+      GENERIC_TIMEZONE: UTC
+      N8N_ENCRYPTION_KEY: ${RADAR_ENCRYPTION_KEY:?Keep in a protected local environment}
+    volumes:
+      - radar_example_data:/home/node/.n8n
+    networks:
+      - radar_example_private
+    mem_limit: 3g
+    cpus: 2.0
+volumes:
+  radar_example_data:
+networks:
+  radar_example_private:
+    driver: bridge
